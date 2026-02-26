@@ -277,6 +277,7 @@ async def main(max_iteration=2, settings=None, model='gpt-4o-mini', max_workers=
             evaluate_tasks = []
             for i, p in enumerate(particles):
                 evaluate_tasks.append(p.evaluate(dataset, infoset, iter, i))
+                # await asyncio.sleep(5)
             awaitables = asyncio.as_completed(evaluate_tasks)
             for _ in tqdm(awaitables, desc="Particles Evaluate", total=len(particles), position=1):
                 await _
@@ -298,7 +299,9 @@ async def main(max_iteration=2, settings=None, model='gpt-4o-mini', max_workers=
                     future.result()
 
     save_state(particles, global_best_position, global_best_fitness, global_best_trend)
-    
+
+    save_particles(particles)
+
     print(f"\nOptimization completed!")
     print(f"Global best fitness: {global_best_fitness}")
     print(f"Global best trend: {global_best_trend}")
